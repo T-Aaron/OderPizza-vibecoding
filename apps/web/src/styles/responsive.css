@@ -1,0 +1,227 @@
+@media (min-width: 1450px) {
+  .hero {
+    padding-top: 60px;
+    padding-bottom: 55px;
+  }
+  .hero h1 {
+    font-size: 54px;
+  }
+  .hero-art > .pizza-art {
+    width: 360px;
+  }
+  .pizza-image {
+    height: 190px;
+  }
+  .pizza-image .pizza-art {
+    width: 170px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .store-layout {
+    padding: 30px 25px 50px;
+    gap: 22px;
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+  .pizza-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .site-header {
+    padding: 0 25px;
+  }
+  .hero {
+    padding: 40px 35px;
+  }
+  .hero h1 {
+    font-size: 40px;
+  }
+  .hero-art > .pizza-art {
+    width: 280px;
+  }
+  .orbit {
+    width: 270px;
+    height: 270px;
+  }
+  .orbit-two {
+    width: 320px;
+    height: 320px;
+  }
+  .floating-note {
+    right: -10px;
+    bottom: 40px;
+    font-size: 10px;
+  }
+  .section-heading > .subtle {
+    display: none;
+  }
+  .site-footer {
+    margin: 0 25px;
+  }
+  .dashboard-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    height: auto;
+    min-height: 75px;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 16px 18px;
+  }
+  .brand {
+    font-size: 23px;
+  }
+  .brand-icon {
+    width: 31px;
+    height: 31px;
+    margin-right: 7px;
+  }
+  .brand-icon svg {
+    width: 20px;
+  }
+  .site-header nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+  }
+  .site-header nav a {
+    white-space: nowrap;
+  }
+  .staff-link svg {
+    display: none;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 32px 22px 25px;
+    min-height: 0;
+  }
+  .hero h1 {
+    font-size: 39px;
+  }
+  .hero p {
+    font-size: 13px;
+  }
+  .hero-art {
+    display: none;
+  }
+  .hero-meta {
+    font-size: 10px;
+  }
+  .hero .eyebrow {
+    font-size: 8px;
+  }
+  .store-layout {
+    grid-template-columns: 1fr;
+    padding: 25px 18px 40px;
+    gap: 25px;
+  }
+  .section-heading h2 {
+    font-size: 26px;
+  }
+  .pizza-grid {
+    gap: 12px;
+  }
+  .pizza-image {
+    height: 150px;
+  }
+  .pizza-image .pizza-art {
+    width: 138px;
+  }
+  .pizza-info {
+    padding: 12px;
+  }
+  .pizza-info h3 {
+    font-size: 14px;
+  }
+  .pizza-info p {
+    font-size: 10px;
+    min-height: 52px;
+  }
+  .card-bottom strong {
+    font-size: 13px;
+  }
+  .filters {
+    gap: 6px;
+    margin: 19px 0;
+  }
+  .filter {
+    padding: 7px 11px;
+    font-size: 10px;
+  }
+  .cart {
+    position: static;
+    padding: 20px;
+  }
+  .cart-empty {
+    padding: 23px;
+  }
+  .site-footer {
+    margin: 0 18px;
+    padding: 20px 0;
+  }
+  .footer-copy {
+    display: none;
+  }
+  .site-footer > span:last-child {
+    font-size: 7px;
+    letter-spacing: 0.6px;
+  }
+  .modal {
+    padding: 22px;
+  }
+  .dashboard {
+    padding: 0 15px;
+    margin-top: 25px;
+  }
+  .dashboard-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+  .dashboard-heading h1 {
+    font-size: 29px;
+  }
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .detail-panel {
+    scroll-margin-top: 20px;
+  }
+  .login-page {
+    margin: 35px 18px 65px;
+    max-width: none;
+  }
+  .narrow-page {
+    padding: 0 18px;
+    margin-top: 35px;
+  }
+  .panel {
+    padding: 20px;
+  }
+  .orders-panel {
+    padding: 0;
+  }
+  .timeline {
+    font-size: 9px;
+    gap: 3px;
+  }
+  .detail-heading h2 {
+    font-size: 18px;
+  }
+  .eyebrow {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "pizza-workshop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev -w @pizza/server\" \"npm run dev -w @pizza/web\"",
+    "start": "npm start -w @pizza/server",
+    "build": "npm run build -w @pizza/web",
+    "migrate": "node apps/server/scripts/migrate.js",
+    "seed": "node apps/server/scripts/seed.js",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run --config vitest.config.js",
+    "test:integration": "vitest run --config vitest.integration.config.js",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.56.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "globals": "^16.5.0",
+    "pg-mem": "^3.0.5",
+    "prettier": "^3.6.2",
+    "supertest": "^7.1.4",
+    "vitest": "^5.1.2"
+  }
+}

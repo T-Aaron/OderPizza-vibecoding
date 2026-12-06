@@ -1,0 +1,35 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #18251bcc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  background: #fffdfa;
+  max-width: 490px;
+  width: 100%;
+  padding: 28px;
+  border-radius: 15px;
+  max-height: 95vh;
+  overflow: auto;
+  box-shadow: 0 20px 70px #0003;
+}
+
+.modal-title {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.modal h2 {
+  margin-top: 7px;
+  font-size: 27px;
+}

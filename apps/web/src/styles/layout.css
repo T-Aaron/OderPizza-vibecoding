@@ -1,0 +1,87 @@
+.site-header {
+  max-width: 1320px;
+  margin: auto;
+  height: 95px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+
+.brand-light {
+  font-weight: 400;
+}
+
+.brand-dot {
+  color: var(--orange);
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: #fff;
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 35px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.site-header nav a {
+  color: var(--muted);
+  padding: 10px 0;
+}
+
+.site-header nav a.active {
+  color: var(--green);
+}
+
+.staff-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.site-footer {
+  max-width: 1224px;
+  margin: auto;
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.footer-copy {
+  font-size: 10px;
+  color: var(--muted);
+  margin-left: 18px;
+  font-weight: 400;
+}
+
+.site-footer > span:last-child {
+  font-size: 8px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+}
