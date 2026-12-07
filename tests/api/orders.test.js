@@ -191,4 +191,22 @@ describe('HTTP API against in-memory PostgreSQL adapter', () => {
     const response = await request(broken).get('/readyz').expect(503);
     expect(JSON.stringify(response.body)).not.toContain('password');
   });
+
+  it('preserves 404 responses for invalid/missing order identifiers', async () => {
+    await request(app).get('/api/orders/lookup/not-a-token').expect(404);
+    const agent = staff();
+    await agent
+      .post('/api/auth/login')
+      .set('Origin', origin)
+      .send({ username, password })
+      .expect(200);
+    for (const id of ['not-a-uuid', randomUUID()]) {
+      await agent.get(`/api/staff/orders/${id}`).expect(404);
+      await agent
+        .patch(`/api/staff/orders/${id}/status`)
+        .set('Origin', origin)
+        .send({ expectedStatus: 'pending', status: 'confirmed' })
+        .expect(404);
+    }
+  });
 });

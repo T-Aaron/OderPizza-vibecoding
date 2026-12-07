@@ -7,6 +7,16 @@ export function createPool(connectionString) {
     idleTimeoutMillis: 30000,
   });
 }
+
+export async function withPool(connectionString, work) {
+  const pool = createPool(connectionString);
+  try {
+    return await work(pool);
+  } finally {
+    await pool.end();
+  }
+}
+
 export async function transaction(pool, work) {
   const client = await pool.connect();
   try {

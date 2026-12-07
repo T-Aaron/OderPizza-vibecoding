@@ -7,18 +7,10 @@ const schema = readFileSync(
   ),
   'utf8',
 );
-import { seed } from '../apps/server/src/seed.js';
+import { seed } from '../apps/server/src/database/seed.service.js';
 import { createApp } from '../apps/server/src/app.js';
-export const origin = 'http://localhost:3000';
-export const username = 'test_operator';
-export const password = 'test-only-password-123';
-export const orderBody = {
-  customerName: 'Khách Demo',
-  phone: '0900000000',
-  address: '123 Đường Demo',
-  note: '',
-  items: [{ pizzaId: 1, quantity: 2 }],
-};
+import { origin, username, password } from './fixtures.js';
+export { origin, username, password, orderBody } from './fixtures.js';
 export async function memoryApp() {
   const db = newDb();
   db.public.none(schema);

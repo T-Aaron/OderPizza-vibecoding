@@ -1,6 +1,8 @@
 # Repository Guidelines
 
+you are senior engineer for this task
 Respond to the user politely and in Vietnamese.
+use english for every md files.
 
 ## Project Structure & Module Organization
 
@@ -35,16 +37,21 @@ Never commit `.env`, passwords, session cookies, or lookup tokens. Preserve serv
 
 ## Server Layering
 
-The current backend contains inline routes, SQL, and authentication in apps/server/src/app.js, and SQL in orders.js. The rules below guide new code and explicitly requested refactors; do not reorganize unrelated code merely to satisfy them.
+For backend changes, follow [backend coding rules](agents/backend-coding-rules.md). Security rollout details are tracked in [security hardening](agents/security-hardening.md).
 
-- Keep app assembly and middleware wiring in app.js. Put new route groups in dedicated modules.
-- Route handlers handle HTTP input and responses, and delegate business operations to use cases. Do not add SQL to route handlers.
-- Use cases own business rules and transaction boundaries. They must not depend on Express req/res.
-- Put new SQL in focused repository modules. Keep pool and transaction utilities in db.js.
-- Repository operations within a transaction must use the client supplied by the use case, not the shared pool.
-- Put session, password, and authentication helpers in dedicated modules.
-- Preserve API paths, response shapes, status codes, cookie names, pricing, idempotency, and authentication behavior unless the task explicitly requires changing them.
-- Prefer small modules with clear responsibilities. Do not introduce generic base classes or additional layers without a concrete need.
+The backend follows feature-oriented layered architecture under `apps/server/src/`: `auth/`, `menu/`, `orders/`, `database/`, `health/`, and technical utilities in `shared/`.
+
+- `app.js` assembles dependencies, middleware, and routers; `index.js` owns process startup/shutdown.
+- Controllers parse input DTOs, call services, map output DTOs, and handle HTTP status/cookies. Routes only wire paths and middleware.
+- Services own use cases and transaction boundaries. They must not import Express, controllers, DTOs, or another feature's repository.
+- Entities are data classes with fields and constructors only. Put pure validation, pricing, state-transition rules and policies in `*.rules.js`/`*.policy.js`; services invoke them. Entities must not calculate, validate, throw, perform I/O, or access clocks/environment/crypto adapters.
+- DTOs declare data contracts, validate transport shape, and whitelist response fields. Keep business behavior in rules/policies and services.
+- Repositories contain SQL and storage-to-entity mapping using the supplied pool/client. They may import data entities, but never rules/policies, services, DTOs, or transaction helpers.
+- Business SQL belongs only in repositories. Shared transaction plumbing and the migration engine are explicit technical exceptions.
+- Use typed shared exceptions with code/message/cause, feature error factories, and focused guards. Only the HTTP error middleware maps exceptions to status codes.
+- Keep current API/error messages, cookie behavior, server-side pricing, idempotency, restricted runtime permissions, and transaction semantics unchanged unless explicitly requested.
+- ESLint enforces layer imports, repository-only query calls, and constructor-only entities; regression tests verify error and API compatibility.
+- Do not create empty layers, generic base repositories, a service locator, or unrelated abstractions.
 
 ## Codex Workflow
 

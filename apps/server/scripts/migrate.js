@@ -1,21 +1,8 @@
-import { runner } from 'node-pg-migrate';
 import { fileURLToPath } from 'node:url';
-import { readConfig } from '../src/config.js';
-
-export async function migrate(databaseUrl) {
-  await runner({
-    databaseUrl,
-    dir: fileURLToPath(new URL('../migrations', import.meta.url)),
-    direction: 'up',
-    migrationsTable: 'pgmigrations',
-    count: Infinity,
-  });
-}
+import { readMigrationDatabaseUrl } from '../src/shared/config.js';
+import { runCli } from '../src/shared/cli.js';
+import { migrate } from '../src/database/migrations.js';
+export { migrate };
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  try {
-    await migrate(readConfig().databaseUrl);
-  } catch (error) {
-    console.error('Migration failed:', error.code || error.message);
-    process.exitCode = 1;
-  }
+  await runCli(() => migrate(readMigrationDatabaseUrl()), 'Migration failed:');
 }

@@ -1,5 +1,5 @@
-import { readConfig } from './config.js';
-import { createPool } from './db.js';
+import { readConfig } from './shared/config.js';
+import { createPool } from './shared/db.js';
 import { createApp } from './app.js';
 const config = readConfig();
 const pool = createPool(config.databaseUrl);

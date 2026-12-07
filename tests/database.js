@@ -1,5 +1,5 @@
-import '../apps/server/src/config.js';
-import { createPool } from '../apps/server/src/db.js';
+import '../apps/server/src/shared/config.js';
+import { createPool } from '../apps/server/src/shared/db.js';
 import { migrate } from '../apps/server/scripts/migrate.js';
 
 export async function resetTestDatabase(connectionString) {

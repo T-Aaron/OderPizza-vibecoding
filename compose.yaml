@@ -1,6 +1,9 @@
+name: pizza-house
+
 services:
   db:
     image: postgres:17-bookworm
+    restart: unless-stopped
     environment:
       POSTGRES_USER: pizza
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
@@ -16,18 +19,20 @@ services:
       retries: 20
   app:
     build: .
+    image: pizza-house-app:local
     init: true
+    restart: unless-stopped
     ports:
       - '127.0.0.1:3000:3000'
     environment:
       PORT: 3000
       APP_ORIGIN: http://localhost:3000
-      DATABASE_URL: postgres://pizza:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/pizza
-      STAFF_USERNAME: ${STAFF_USERNAME:?Set STAFF_USERNAME in .env}
-      STAFF_PASSWORD: ${STAFF_PASSWORD:?Set STAFF_PASSWORD in .env}
+      DATABASE_URL: ${DOCKER_DATABASE_URL:?Set DOCKER_DATABASE_URL in .env}
     depends_on:
       db:
         condition: service_healthy
+      setup:
+        condition: service_completed_successfully
     healthcheck:
       test:
         [
@@ -39,5 +44,19 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+  setup:
+    image: pizza-house-app:local
+    pull_policy: never
+    init: true
+    restart: 'no'
+    command: ['node', 'apps/server/scripts/setup.js']
+    environment:
+      MIGRATION_DATABASE_URL: ${DOCKER_MIGRATION_DATABASE_URL:?Set DOCKER_MIGRATION_DATABASE_URL in .env}
+      APP_DATABASE_PASSWORD: ${APP_DATABASE_PASSWORD:?Set APP_DATABASE_PASSWORD in .env}
+      STAFF_USERNAME: ${STAFF_USERNAME:?Set STAFF_USERNAME in .env}
+      STAFF_PASSWORD: ${STAFF_PASSWORD:?Set STAFF_PASSWORD in .env}
+    depends_on:
+      db:
+        condition: service_healthy
 volumes:
   pizza_data:

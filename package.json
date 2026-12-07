@@ -15,6 +15,7 @@
     "build": "npm run build -w @pizza/web",
     "migrate": "node apps/server/scripts/migrate.js",
     "seed": "node apps/server/scripts/seed.js",
+    "setup": "node apps/server/scripts/setup.js",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

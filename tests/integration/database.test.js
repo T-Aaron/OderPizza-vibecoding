@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import request from 'supertest';
 import { resetTestDatabase } from '../database.js';
-import { seed } from '../../apps/server/src/seed.js';
+import { seed } from '../../apps/server/src/database/seed.service.js';
 import { migrate } from '../../apps/server/scripts/migrate.js';
 import { appFor, orderBody, origin, password, username } from '../helpers.js';
 

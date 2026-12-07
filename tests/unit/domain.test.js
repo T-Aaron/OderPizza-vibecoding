@@ -1,10 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import {
-  normalizeOrder,
+  normalizeOrder as normalizeEntity,
   priceOrder,
   validateTransition,
-} from '../../apps/server/src/domain.js';
-import { orderBody } from '../helpers.js';
+} from '../../apps/server/src/orders/order.rules.js';
+import { parseCreateOrderInput } from '../../apps/server/src/orders/order.dto.js';
+function normalizeOrder(body) {
+  return normalizeEntity(
+    parseCreateOrderInput(body, '11111111-1111-4111-8111-111111111111').order,
+  );
+}
+import { orderBody } from '../fixtures.js';
 
 describe('order rules', () => {
   it('prices all items using trusted database prices', () => {
