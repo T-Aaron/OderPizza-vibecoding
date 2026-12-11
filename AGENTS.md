@@ -70,3 +70,13 @@ The backend follows feature-oriented layered architecture under `apps/server/src
 - Do not reformat, rename, or refactor unrelated code.
 - Do not remove or weaken tests merely to make checks pass.
 - Never claim a check passed unless it was actually run successfully.
+
+## Cloud Environments (GCP)
+
+- Two GCP projects exist: `pizza-dev-516916` (development) and `pizza-prod-516916` (production). Use the exact project IDs, not display names.
+- No QA environment exists yet. Do not create one unless explicitly requested.
+- Deploy to `pizza-dev-516916` first. Deploy to `pizza-prod-516916` only after dev is verified and only with an explicit task.
+- Billing is a single billing account with a monthly budget alert of 20 USD. The alert does not cap spending.
+- Before running any `gcloud` command that creates or modifies resources, confirm the active project with `gcloud config list`.
+- Never run commands that modify the production project unless explicitly authorized.
+- Never commit gcloud configuration, service account keys, or `.env` values.
